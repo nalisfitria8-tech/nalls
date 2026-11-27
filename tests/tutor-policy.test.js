@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+﻿import { describe, it, expect } from 'vitest';
 import tutor from '../src/content/tutor.json';
 import m0 from '../src/content/m0.json';
 import m1 from '../src/content/m1.json';
@@ -217,7 +217,8 @@ describe('pesan untuk layanan AI', () => {
   });
 
   it('RMT: tahapan kosong tidak dikirim; jika nanti diisi dosen, ikut aturan', () => {
-    const base = buildMessages(tutor, L1, { step: 'hitung', history: [], message: 'x' })[0].content;
+    const empty = { ...tutor, rmt: { ...tutor.rmt, sumber: null, tahapan: [] } };
+    const base = buildMessages(empty, L1, { step: 'hitung', history: [], message: 'x' })[0].content;
     expect(base).not.toContain('RMT');
     // nama tahapan di bawah HANYA contoh uji (bukan tahapan RMT sungguhan)
     const filled = { ...tutor, rmt: { ...tutor.rmt, sumber: 'Contoh uji', tahapan: ['Tahap contoh A', 'Tahap contoh B'] } };
@@ -358,14 +359,17 @@ describe('isi tutor.json', () => {
     }
   });
 
-  it('pengaturan sesuai keputusan: 4/hari, M0–M4 per jenis halaman, soal terbimbing, RMT menunggu dosen', () => {
+  it('pengaturan sesuai keputusan: 4/hari, M0–M4 per jenis halaman, soal terbimbing, RMT berdasarkan buku', () => {
     expect(tutor.settings).toMatchObject({ dailyPerDevice: 4, maxMessageChars: 200, maxReplyWords: 40 });
     expect(Object.keys(tutor.settings.scope)).toEqual(['M0', 'M1', 'M2', 'M3', 'M4']);
     expect(tutor.settings.phases).not.toContain('mandiri');
     expect(Object.keys(tutor.kindFocus)).toEqual(['materi', 'pengingat', 'latihan', 'identifikasi']);
     expect(Object.keys(tutor.fallbackByKind)).toEqual(['materi', 'pengingat', 'latihan', 'identifikasi']);
-    expect(tutor.rmt).toMatchObject({ status: 'perlu dilengkapi', tahapan: [], sumber: null });
+    expect(tutor.rmt.status).toBe('berdasarkan buku');
+    expect(tutor.rmt.sumber).toContain('Kinard');
+    expect(tutor.rmt.tahapan).toHaveLength(5);
     expect(Object.keys(tutor.stepFocus)).toEqual(TUTOR_STEPS);
     expect(Object.keys(tutor.fallbackByStep)).toEqual(TUTOR_STEPS);
   });
 });
+

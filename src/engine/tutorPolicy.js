@@ -192,7 +192,7 @@ function rmtRule(rmt, step) {
     const ask = t.contohPertanyaan?.length ? ` Contoh pertanyaan: "${t.contohPertanyaan[0]}"` : '';
     return `${t.no}) ${t.nama}${t.deskripsi ? `: ${t.deskripsi}` : ''}.${ask}`;
   });
-  return `Bimbing dengan tahapan RMT dari dosen (${rmt.sumber}). Untuk ${step ? 'langkah' : 'halaman'} ini: ${parts.join(' ')} Tetap satu tahap per balasan.`;
+  return `Bimbing dengan tahapan RMT dari dosen (${rmt.sumber}). Untuk ${step ? 'langkah' : 'halaman'} ini, gunakan fokus-fokus berikut sebagai panduan: ${parts.join(' ')}. Pilih satu fokus yang paling relevan dengan kondisi pemahaman siswa untuk setiap balasan. Jangan memaksakan semua fokus sekaligus. Berikan pertanyaan bertahap, dorong siswa menjelaskan alasan, dan sesuaikan bimbingan dengan jawaban siswa. Pada tahap perhitungan, ajak siswa memeriksa hasil setelah perhitungannya selesai.`;
 }
 
 /**

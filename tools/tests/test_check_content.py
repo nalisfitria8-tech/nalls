@@ -263,6 +263,7 @@ def test_tutor_pesan_panjang_dan_istilah_teori():
 def test_tutor_rmt_tanpa_sumber_ditolak():
     bad = _tutor()
     bad["rmt"]["tahapan"] = ["Tahap karangan"]
+    bad["rmt"]["sumber"] = None
     assert any("RMT" in e for e in cc.check_tutor(bad))
 
 

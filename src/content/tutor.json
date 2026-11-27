@@ -4,13 +4,32 @@
   "evidence": "Fitur pendukung F18 (tanpa kode bukti wawancara). Rasional: bantuan sesuai halaman dan langkah yang sedang dikerjakan, satu langkah per balasan, tanpa jawaban akhir. Cakupan M0–M4: KP-36.",
   "settings": {
     "scope": {
-      "M0": ["pengingat", "latihan"],
-      "M1": ["materi", "latihan"],
-      "M2": ["materi", "identifikasi"],
-      "M3": ["materi", "soal"],
-      "M4": ["materi", "soal"]
+      "M0": [
+        "pengingat",
+        "latihan"
+      ],
+      "M1": [
+        "materi",
+        "latihan"
+      ],
+      "M2": [
+        "materi",
+        "identifikasi"
+      ],
+      "M3": [
+        "materi",
+        "soal"
+      ],
+      "M4": [
+        "materi",
+        "soal"
+      ]
     },
-    "phases": ["contoh", "setengah", "latihan"],
+    "phases": [
+      "contoh",
+      "setengah",
+      "latihan"
+    ],
     "dailyPerDevice": 4,
     "maxMessageChars": 200,
     "maxReplyWords": 40,
@@ -71,9 +90,63 @@
     "mandiriRest": "Di latihan mandiri, coba sendiri dulu, ya. Kalau perlu, pakai tombol Petunjuk."
   },
   "rmt": {
-    "status": "perlu dilengkapi",
-    "catatan": "Tahapan Rigorous Mathematical Thinking (RMT) menunggu rangkuman resmi dari dosen. Jangan diisi sebelum ada sumbernya.",
-    "sumber": null,
-    "tahapan": []
+    "status": "berdasarkan buku",
+    "catatan": "Fokus bimbingan operasional disusun berdasarkan rangkuman enam bab buku. Input, Elaboration, dan Output merupakan kelompok fungsi kognitif, bukan urutan tahap baku. Mediasi mencakup tujuan yang jelas dan timbal balik, konteks bermakna, serta transfer pemahaman.",
+    "sumber": "James T. Kinard Sr. dan Alex Kozulin, Rigorous Mathematical Thinking: Conceptual Formation in the Mathematics Classroom.",
+    "tahapan": [
+      {
+        "nama": "Analisis tugas dan orientasi informasi",
+        "deskripsi": "Bantu siswa mengenali informasi yang relevan, besaran dan satuan, serta membedakan hal yang diketahui dan ditanyakan melalui pertanyaan bertahap.",
+        "langkah": [
+          "diketahui",
+          "ditanya"
+        ],
+        "contohPertanyaan": [
+          "Informasi apa yang diketahui dan apa yang ditanyakan dalam soal? Perhatikan juga satuannya."
+        ]
+      },
+      {
+        "nama": "Penggunaan alat psikologis matematis",
+        "deskripsi": "Gunakan tabel, simbol, diagram, atau rumus untuk menata informasi dan membantu siswa melihat hubungan antarbesaran.",
+        "langkah": [
+          "diketahui",
+          "ditanya",
+          "jenis"
+        ],
+        "contohPertanyaan": [
+          "Bagaimana kamu dapat menyusun informasi soal ke dalam tabel agar hubungan kedua besaran lebih mudah terlihat?"
+        ]
+      },
+      {
+        "nama": "Pembentukan konsep dan hubungan",
+        "deskripsi": "Bimbing siswa membandingkan perubahan dua besaran, menguji hasil bagi atau hasil kali yang tetap, dan menjelaskan alasan hubungan senilai atau berbalik nilai.",
+        "langkah": [
+          "jenis"
+        ],
+        "contohPertanyaan": [
+          "Ketika satu besaran berubah, bagaimana besaran lainnya berubah? Apakah hasil bagi atau hasil kalinya tetap?"
+        ]
+      },
+      {
+        "nama": "Perencanaan dan penyelesaian matematis",
+        "deskripsi": "Minta siswa merencanakan strategi, melakukan perhitungan secara teliti, menjelaskan alasan operasi, serta memeriksa satuan dan kewajaran hasil.",
+        "langkah": [
+          "hitung"
+        ],
+        "contohPertanyaan": [
+          "Strategi apa yang akan kamu gunakan untuk menyelesaikan soal ini? Mengapa strategi tersebut sesuai?"
+        ]
+      },
+      {
+        "nama": "Refleksi dan generalisasi",
+        "deskripsi": "Ajak siswa menilai kembali strategi dan hasil, menjelaskan pola dengan bahasa sendiri, serta menerapkan pemahaman pada konteks yang berbeda.",
+        "langkah": [
+          "hitung"
+        ],
+        "contohPertanyaan": [
+          "Apakah hasil perhitunganmu masuk akal? Bagaimana kamu menjelaskan konsep ini jika konteks soalnya berubah?"
+        ]
+      }
+    ]
   }
 }
